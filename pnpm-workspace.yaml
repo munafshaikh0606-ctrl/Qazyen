@@ -1,4 +1,7 @@
+packages:
+  - '.'
+
 catalog:
-  '@react-three/drei': 'catalog:'
-  '@react-three/fiber': 'catalog:'
-  three: 'catalog:'
+  '@react-three/drei': '^9.108.0'
+  '@react-three/fiber': '^8.16.0'
+  three: '^0.157.0'

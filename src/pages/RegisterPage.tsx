@@ -44,9 +44,13 @@ export default function RegisterPage() {
     const { error } = await signUpWithUsername(username, password);
 
     if (error) {
-      setError(error.message);
+      const message = error.message.includes('fetch') || error.message.includes('NetworkError')
+        ? 'Signup service is unavailable right now. Please try again in a moment.'
+        : error.message;
+      setError(message);
       setLoading(false);
     } else {
+      setLoading(false);
       // Auto login after successful registration
       navigate('/', { replace: true });
     }
